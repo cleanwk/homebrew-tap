@@ -1,9 +1,9 @@
 class Openmenu < Formula
   desc "Search and copy personal prompts and bookmarks from the menu bar"
   homepage "https://github.com/cleanwk/openMenu"
-  url "https://github.com/cleanwk/openMenu/archive/refs/tags/v1.2.0.tar.gz"
-  sha256 "ff605f3fc381997051af295ba5eb486afd644eb5685c96cd7fe91b4b785a83ce"
-  version "1.2.0"
+  url "https://github.com/cleanwk/openMenu/archive/refs/tags/v1.3.0.tar.gz"
+  sha256 "b8b4f488c38466b2970e6e311cb56d2d58ae988a7277728dc5de0a8c9e9907a3"
+  version "1.3.0"
 
   depends_on xcode: ["16.0", :build]
   depends_on arch: :arm64
@@ -18,12 +18,18 @@ class Openmenu < Formula
     prefix.install "dist/OpenMenu.app"
     (bin/"openmenu").write <<~SH
       #!/bin/bash
+      if [[ "$1" == "--launcher" ]]; then
+        exec "#{opt_prefix}/OpenMenu.app/Contents/MacOS/OpenMenu" "$@"
+      fi
       exec /usr/bin/open "#{opt_prefix}/OpenMenu.app"
     SH
   end
 
   test do
     system "/usr/bin/codesign", "--verify", "--strict", prefix/"OpenMenu.app"
+    %w[alfred raycast].each do |launcher|
+      assert_match '"items"', shell_output("#{bin}/openmenu --launcher #{launcher}")
+    end
     assert_predicate prefix/"OpenMenu.app/Contents/MacOS/OpenMenu", :executable?
     assert_predicate prefix/"OpenMenu.app/Contents/Resources/OpenMenu.icns", :file?
     %w[en ja zh-Hans zh-Hant].each do |locale|
