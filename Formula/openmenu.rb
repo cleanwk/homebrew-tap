@@ -1,9 +1,9 @@
 class Openmenu < Formula
   desc "Search and copy personal prompts and bookmarks from the menu bar"
   homepage "https://github.com/cleanwk/openMenu"
-  url "https://github.com/cleanwk/openMenu/archive/refs/tags/v1.1.1.tar.gz"
-  sha256 "3bdbb11305fa61e345b3f8cb876af80744b05baa2612be8435795b66a079ffc3"
-  version "1.1.1"
+  url "https://github.com/cleanwk/openMenu/archive/refs/tags/v1.2.0.tar.gz"
+  sha256 "ff605f3fc381997051af295ba5eb486afd644eb5685c96cd7fe91b4b785a83ce"
+  version "1.2.0"
 
   depends_on xcode: ["16.0", :build]
   depends_on arch: :arm64
