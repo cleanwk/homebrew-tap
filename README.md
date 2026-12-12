@@ -1,6 +1,15 @@
 # homebrew-tap
 
-Homebrew tap for Graft and HerdrX.
+Homebrew tap for Graft, HerdrX and OpenMenu.
+
+Install [OpenMenu](https://github.com/cleanwk/openMenu) on Apple silicon with macOS 15+ and Xcode 16+:
+
+```sh
+brew install --formula cleanwk/tap/openmenu
+openmenu
+```
+
+Install Graft:
 
 ```sh
 brew install --cask cleanwk/tap/graft
