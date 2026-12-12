@@ -1,9 +1,9 @@
 class Openmenu < Formula
   desc "Search and copy personal prompts and bookmarks from the menu bar"
   homepage "https://github.com/cleanwk/openMenu"
-  url "https://github.com/cleanwk/openMenu/archive/refs/tags/v1.1.0.tar.gz"
-  sha256 "286b8a709d110f2f67a12329ed686c5b3cae980a1f993461d89e1c294d927926"
-  version "1.1.0"
+  url "https://github.com/cleanwk/openMenu/archive/refs/tags/v1.1.1.tar.gz"
+  sha256 "3bdbb11305fa61e345b3f8cb876af80744b05baa2612be8435795b66a079ffc3"
+  version "1.1.1"
 
   depends_on xcode: ["16.0", :build]
   depends_on arch: :arm64
@@ -25,6 +25,7 @@ class Openmenu < Formula
   test do
     system "/usr/bin/codesign", "--verify", "--strict", prefix/"OpenMenu.app"
     assert_predicate prefix/"OpenMenu.app/Contents/MacOS/OpenMenu", :executable?
+    assert_predicate prefix/"OpenMenu.app/Contents/Resources/OpenMenu.icns", :file?
     %w[en ja zh-Hans zh-Hant].each do |locale|
       assert_predicate prefix/"OpenMenu.app/Contents/Resources/#{locale}.lproj/Localizable.strings", :file?
     end
